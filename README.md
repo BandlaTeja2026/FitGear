@@ -34,4 +34,4 @@ The repository includes a Render Blueprint at `render.yaml` and Vercel SPA routi
 
 The Render Blueprint generates `SECRET_KEY` and stores application data in PostgreSQL. The free database expires after 30 days; upgrade it before then to keep the data. The free Render web service may sleep when idle. Password-reset emails use Django's console backend until an SMTP provider is configured with `EMAIL_BACKEND`, `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, and `DEFAULT_FROM_EMAIL` in Render.
 
-Do not run `python manage.py seed_demo` in production: it creates development demo accounts. Create a production administrator with `python manage.py createsuperuser` from the Render shell. The demo catalogue can be seeded locally for development.
+Do not run `python manage.py seed_demo` in production: it creates development demo accounts. To add the sample products without those accounts, run `python manage.py seed_catalogue` from the Render shell. Create a production administrator with `python manage.py createsuperuser` from the Render shell.
