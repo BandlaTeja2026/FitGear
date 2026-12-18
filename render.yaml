@@ -5,6 +5,7 @@ services:
     plan: free
     rootDir: backend
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    healthCheckPath: /
     startCommand: python manage.py migrate --noinput && python manage.py seed_catalogue --if-empty && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT
     envVars:
       - key: DEBUG
