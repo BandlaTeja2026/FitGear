@@ -8,7 +8,18 @@ from .seed_demo import EXTRA_NAMES, ITEMS, PHOTO_BY_TITLE
 class Command(BaseCommand):
     help = "Create the sample FitGear catalogue without development demo accounts."
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--if-empty",
+            action="store_true",
+            help="Leave the catalogue untouched when products already exist.",
+        )
+
     def handle(self, *args, **options):
+        if options["if_empty"] and Product.objects.exists():
+            self.stdout.write("Catalogue already contains products; leaving it unchanged.")
+            return
+
         User = get_user_model()
         seller, created = User.objects.get_or_create(
             username="fitgear-catalog",
