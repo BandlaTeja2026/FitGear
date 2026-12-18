@@ -26,6 +26,6 @@ services:
 
 databases:
   - name: fitgear-db
-    plan: 0.1c-256mb
+    plan: free
     databaseName: fitgear
     user: fitgear
